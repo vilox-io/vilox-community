@@ -1,0 +1,20 @@
+{
+  "id": "sample-users",
+  "kind": "dataset",
+  "name": "Sample users",
+  "description": "Deterministic login fixtures for dataset-driven test cases.",
+  "version": "1.0.0",
+  "defaultVersionPolicy": "fixed",
+  "content": {
+    "users": [
+      {
+        "nickname": "小明 👩‍💻",
+        "role": "admin"
+      },
+      {
+        "nickname": "Vilox",
+        "role": "viewer"
+      }
+    ]
+  }
+}

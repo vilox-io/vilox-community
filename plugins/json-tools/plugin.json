@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "id": "json-tools",
+  "name": "JSON Tools",
+  "version": "1.0.0",
+  "kind": "cli",
+  "description": "Deterministic JSON Merge Patch and structural diff helpers for test authoring.",
+  "command": "json-tools",
+  "entrypoint": "json-tools",
+  "commands": [
+    {
+      "name": "merge-patch",
+      "description": "Apply an RFC 7386 JSON Merge Patch to a JSON document."
+    },
+    {
+      "name": "diff",
+      "description": "Compare two JSON values and list structural differences."
+    }
+  ],
+  "actions": [
+    {
+      "id": "json.merge",
+      "name": "Apply JSON Merge Patch",
+      "description": "Apply an RFC 7386 merge patch and return the resulting document.",
+      "effect": "read",
+      "command": "merge-patch",
+      "input": {
+        "type": "object",
+        "properties": {
+          "document": {},
+          "patch": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "document",
+          "patch"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {}
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "json.diff",
+      "name": "Diff JSON Values",
+      "description": "Compare two JSON values by structure and return every differing JSON Pointer.",
+      "effect": "read",
+      "command": "diff",
+      "input": {
+        "type": "object",
+        "properties": {
+          "left": {},
+          "right": {}
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "equal": {
+            "type": "boolean"
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "left": {},
+                "right": {},
+                "leftMissing": {
+                  "type": "boolean"
+                },
+                "rightMissing": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "path",
+                "left",
+                "right"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "equal",
+          "differences"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

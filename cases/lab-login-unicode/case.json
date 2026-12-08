@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "lab-login-unicode",
+  "app": {
+    "id": "dev.vilox.lab",
+    "name": "Vilox Lab",
+    "platforms": [
+      "android",
+      "ios",
+      "harmony"
+    ]
+  },
+  "entries": [
+    "login-unicode.vilox.ts"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "login-unicode.vilox.ts",
+      "target": "cases/lab-login-unicode/login-unicode.vilox.ts",
+      "kind": "case"
+    }
+  ]
+}

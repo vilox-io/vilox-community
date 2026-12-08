@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lab-dataset-login",
+  "app": {
+    "id": "dev.vilox.lab",
+    "name": "Vilox Lab",
+    "platforms": [
+      "android",
+      "ios",
+      "harmony"
+    ]
+  },
+  "entries": [
+    "dataset-login.vilox.ts"
+  ],
+  "dependencies": [
+    {
+      "sourceId": "vilox-community-assets",
+      "kind": "resource",
+      "entryId": "sample-users",
+      "revision": "sha256:12808ddd29db374c65acea6933938f52ccae05ae0f6c8658698799e40329272d"
+    }
+  ],
+  "files": [
+    {
+      "path": "dataset-login.vilox.ts",
+      "target": "cases/lab-dataset-login/dataset-login.vilox.ts",
+      "kind": "case"
+    }
+  ]
+}

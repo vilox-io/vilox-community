@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "lab-overlay-dialog",
+  "app": {
+    "id": "dev.vilox.lab",
+    "name": "Vilox Lab",
+    "platforms": [
+      "android",
+      "ios",
+      "harmony"
+    ]
+  },
+  "entries": [
+    "overlay-dialog.vilox.ts"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "overlay-dialog.vilox.ts",
+      "target": "cases/lab-overlay-dialog/overlay-dialog.vilox.ts",
+      "kind": "case"
+    }
+  ]
+}
