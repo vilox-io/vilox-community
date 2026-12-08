@@ -71,6 +71,19 @@ For a local checkout, use its absolute path as `--repository`. Then browse with
 `vilox catalog list --kind plugin`, `--kind case`, or `--kind resource`.
 `vilox catalog sources` reports scanner problems per entry.
 
+Before the case market can browse or install this repository, bind the
+workspace to the case source:
+
+```sh
+vilox catalog case-source set --source-id vilox-community-cases
+```
+
+Use the Install action in Studio's plugin/resource market, or pass the exact
+catalog revision to `catalog.plan` and `catalog.apply`. A plugin can also be
+installed directly from a checkout with `vilox plugin install --source
+/absolute/path/to/plugins/json-tools`; the installed plugin must then be
+selected in the workspace before a case can call it.
+
 The `lab-dataset-login` case pins `sourceId: vilox-community-assets` because a
 case dependency is an exact catalog reference. If you re-host the assets under
 a different source ID, update that dependency in `case.json`.
@@ -197,8 +210,7 @@ of the embedded content.
 
 ## License
 
-MIT License
-licensed under the same terms.
+MIT License. See [LICENSE](LICENSE).
 
 ## 中文说明
 
