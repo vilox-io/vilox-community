@@ -197,7 +197,7 @@ of the embedded content.
 
 ## License
 
-Apache License 2.0. By contributing you agree that your contribution is
+MIT License
 licensed under the same terms.
 
 ## 中文说明
