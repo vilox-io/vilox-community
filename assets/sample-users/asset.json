@@ -4,7 +4,6 @@
   "name": "Sample users",
   "description": "Deterministic login fixtures for dataset-driven test cases.",
   "version": "1.0.0",
-  "defaultVersionPolicy": "fixed",
   "content": {
     "users": [
       {

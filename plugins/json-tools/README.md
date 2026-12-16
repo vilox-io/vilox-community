@@ -11,8 +11,10 @@ the network, or workspace state.
 
 ## Build
 
-The plugin uses only the Go standard library. `vendor/modules.txt` is kept as an
-empty manifest because the Vilox plugin builder requires one before it runs
+The plugin requires Go 1.26 or newer and consumes the Vilox Go plugin SDK
+(`github.com/vilox-io/vilox/sdk/plugin`) through the root module
+`github.com/vilox-io/vilox v0.4.0`. The published catalog package includes the
+matching `vendor/` tree because the Vilox plugin builder runs
 `go build -mod=vendor`.
 
 ```sh

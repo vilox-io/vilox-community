@@ -15,10 +15,10 @@
   ],
   "dependencies": [
     {
-      "sourceId": "vilox-community-assets",
       "kind": "resource",
-      "entryId": "sample-users",
-      "revision": "sha256:12808ddd29db374c65acea6933938f52ccae05ae0f6c8658698799e40329272d"
+      "id": "sample-users",
+      "as": "sample-users",
+      "policy": "fixed"
     }
   ],
   "files": [

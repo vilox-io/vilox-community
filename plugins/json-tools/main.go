@@ -2,14 +2,14 @@
 package main
 
 import (
-	"encoding/json"
+	"context"
 	"errors"
 	"fmt"
-	"io"
-	"os"
 	"reflect"
 	"sort"
 	"strings"
+
+	"github.com/vilox-io/vilox/sdk/plugin"
 )
 
 type difference struct {
@@ -21,33 +21,19 @@ type difference struct {
 }
 
 func main() {
-	if len(os.Args) != 2 {
-		fail("usage: json-tools <merge-patch|diff>")
-	}
-	switch os.Args[1] {
-	case "merge-patch":
-		runMergePatch()
-	case "diff":
-		runDiff()
-	default:
-		fail("unknown command: " + os.Args[1])
-	}
+	plugin.Commands{"merge-patch": runMergePatch, "diff": runDiff}.Main()
 }
 
-func runMergePatch() {
-	input, err := readObject()
-	if err != nil {
-		fail(err.Error())
-	}
+func runMergePatch(_ context.Context, input plugin.Object) (plugin.Object, error) {
 	document, ok := input["document"]
 	if !ok {
-		fail("document is required")
+		return nil, errors.New("document is required")
 	}
 	patch, ok := input["patch"].(map[string]any)
 	if !ok {
-		fail("patch must be an object")
+		return nil, errors.New("patch must be an object")
 	}
-	writeObject(map[string]any{"result": applyMergePatch(document, patch)})
+	return plugin.Object{"result": applyMergePatch(document, patch)}, nil
 }
 
 func applyMergePatch(document any, patch map[string]any) any {
@@ -73,22 +59,18 @@ func applyMergePatch(document any, patch map[string]any) any {
 	return result
 }
 
-func runDiff() {
-	input, err := readObject()
-	if err != nil {
-		fail(err.Error())
-	}
+func runDiff(_ context.Context, input plugin.Object) (plugin.Object, error) {
 	left, leftOK := input["left"]
 	right, rightOK := input["right"]
 	if !leftOK || !rightOK {
-		fail("left and right are required")
+		return nil, errors.New("left and right are required")
 	}
 	differences := make([]difference, 0)
 	collectDiff(left, right, "", &differences)
-	writeObject(map[string]any{
+	return plugin.Object{
 		"equal":       len(differences) == 0,
 		"differences": differences,
-	})
+	}, nil
 }
 
 func collectDiff(left, right any, path string, differences *[]difference) {
@@ -159,33 +141,4 @@ func collectDiff(left, right any, path string, differences *[]difference) {
 
 func escapePointer(key string) string {
 	return strings.ReplaceAll(strings.ReplaceAll(key, "~", "~0"), "/", "~1")
-}
-
-func readObject() (map[string]any, error) {
-	decoder := json.NewDecoder(os.Stdin)
-	decoder.UseNumber()
-	var input map[string]any
-	if err := decoder.Decode(&input); err != nil {
-		return nil, fmt.Errorf("invalid JSON input: %w", err)
-	}
-	if input == nil {
-		return nil, errors.New("input must be a JSON object")
-	}
-	if err := decoder.Decode(new(any)); !errors.Is(err, io.EOF) {
-		return nil, errors.New("input must contain exactly one JSON object")
-	}
-	return input, nil
-}
-
-func writeObject(value map[string]any) {
-	encoder := json.NewEncoder(os.Stdout)
-	encoder.SetEscapeHTML(false)
-	if err := encoder.Encode(value); err != nil {
-		fail(err.Error())
-	}
-}
-
-func fail(message string) {
-	fmt.Fprintln(os.Stderr, message)
-	os.Exit(1)
 }

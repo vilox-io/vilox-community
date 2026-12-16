@@ -1,0 +1,22 @@
+Vilox
+Copyright (c) 2026 aeatho (aeatho@gmail.com)
+
+Vilox source is licensed under the MIT License, except where a file or
+third-party component supplies its own applicable license.
+
+The Android preview uses scrcpy-server 5.0.1, built from the pinned upstream
+source. Neither the upstream source archive nor the built server binary is
+stored in this repository; third_party/scrcpy/fetch.py and build.py fetch and
+build them. The pinned commit, checksums, build settings and Apache-2.0 license
+are recorded in third_party/scrcpy/source.lock.json, artifact.json, LICENSE and
+NOTICE.
+
+The narrow XCTest event declarations are checked against Appium WebDriverAgent.
+The pinned source reference and BSD license are in third_party/ios-events.md
+and third_party/ios-events.LICENSE.
+
+Go, npm, Rust, Node, Android and Harmony dependencies retain their respective
+copyrights and licenses. packaging/sbom.py inventories observed dependency
+artifacts and copies their license texts into distribution compliance output.
+Missing texts and unresolved provenance remain explicit release blockers; a
+metadata license field is not evidence of complete redistribution clearance.

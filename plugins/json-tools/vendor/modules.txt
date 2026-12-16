@@ -1,1 +1,4 @@
-# json-tools uses only the Go standard library.
+# github.com/vilox-io/vilox v0.4.0
+## explicit; go 1.26.0
+github.com/vilox-io/vilox/sdk/plugin
+github.com/vilox-io/vilox/sdk/types
