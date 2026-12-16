@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "json-tools",
   "name": "JSON Tools",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "kind": "cli",
   "description": "Deterministic JSON Merge Patch and structural diff helpers for test authoring.",
   "command": "json-tools",
@@ -47,6 +47,24 @@
           "result"
         ],
         "additionalProperties": false
+      },
+      "ui": {
+        "placements": [
+          "page"
+        ],
+        "fields": [
+          {
+            "key": "document",
+            "label": "Document",
+            "control": "json"
+          },
+          {
+            "key": "patch",
+            "label": "Patch",
+            "control": "json"
+          }
+        ],
+        "submitLabel": "Apply patch"
       }
     },
     {
@@ -104,6 +122,24 @@
           "differences"
         ],
         "additionalProperties": false
+      },
+      "ui": {
+        "placements": [
+          "page"
+        ],
+        "fields": [
+          {
+            "key": "left",
+            "label": "Left",
+            "control": "json"
+          },
+          {
+            "key": "right",
+            "label": "Right",
+            "control": "json"
+          }
+        ],
+        "submitLabel": "Compare"
       }
     }
   ]

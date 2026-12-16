@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lab-login-unicode",
   "app": {
-    "id": "dev.vilox.lab",
+    "id": "lab",
     "name": "Vilox Lab",
     "platforms": [
       "android",

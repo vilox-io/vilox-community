@@ -18,8 +18,8 @@ source; no compiled binaries or published artifacts are committed.
 | `cases/lab-dataset-login` | case | A same-repository `dataset` resource read through `ctx.data.json`. |
 | `assets/sample-users` | resource | An inline `dataset` resource used by `lab-dataset-login`. |
 
-The three cases target `dev.vilox.lab`, the open-source acceptance fixture in
-the main Vilox repository. They are reference cases: copy them, change
+The three cases target `lab`, the logical application ID for the open-source
+[Vilox Lab](https://github.com/vilox-io/vilox-lab) fixture. They are reference cases: copy them, change
 `app.id` and the locators, and use the same structure for your own app.
 
 ## Repository layout
@@ -178,9 +178,8 @@ describe one obligation each.
 
 ## Running the sample cases
 
-Build and install the open-source Vilox Lab app from the main repository's
-`lab/app` directory, then create a workspace whose app IDs are
-`dev.vilox.lab`. The login and overlay samples do not need the Lab backend;
+Install Vilox Lab from its [independent release](https://github.com/vilox-io/vilox-lab/releases).
+Register it with logical ID `lab` and platform package IDs `dev.vilox.lab`. The login and overlay samples do not need the Lab backend;
 they exercise local UI state.
 
 The dataset sample declares its same-repository resource dependency in
@@ -217,4 +216,4 @@ MIT License. See [LICENSE](LICENSE).
 
 目录名必须与 manifest 里的 `id` 一致。新增条目时一次 PR 只放一个条目，先跑
 JSON 校验、插件编译和目录源扫描，再提交。示例用例针对开源 Vilox Lab
-（`dev.vilox.lab`），复制后把 `app.id` 和定位器换成自己的 App 即可。
+（逻辑标识 `lab`，平台包名 `dev.vilox.lab`），复制后把 `app.id` 和定位器换成自己的 App 即可。
