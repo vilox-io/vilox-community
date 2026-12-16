@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "id": "json-tools",
   "name": "JSON Tools",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "kind": "cli",
   "description": "Deterministic JSON Merge Patch and structural diff helpers for test authoring.",
   "command": "json-tools",

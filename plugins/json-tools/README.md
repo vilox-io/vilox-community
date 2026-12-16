@@ -88,7 +88,7 @@ and **Compare** labels, and results render as structured JSON. Each action
 page can be pinned to the sidebar, with pin state stored per browser and
 workspace.
 
-`plugin.json` (version `1.2.0`) declares the `merge-patch` and `diff` commands,
+`plugin.json` (version `1.2.1`) declares the `merge-patch` and `diff` commands,
 maps `json.merge` to `merge-patch` and `json.diff` to `diff`, and defines
 `placements: ["page"]`, the field controls, and the submit labels. `main.go`
 registers the matching `merge-patch` and `diff` handlers. These action `ui`
