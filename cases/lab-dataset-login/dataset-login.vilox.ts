@@ -10,6 +10,7 @@ test('dataset-backed nickname drives the login form', {
   const dataset = await context.data.json<UsersDataset>('sample-users', 'content.json');
   const user = dataset.users[0];
 
+  await context.app.terminate();
   await context.app.launch();
   const nav = context.ui.getByTestId('lab-nav-login');
   await nav.scrollIntoViewIfNeeded({ direction: 'up' });

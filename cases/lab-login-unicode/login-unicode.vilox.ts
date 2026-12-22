@@ -3,6 +3,7 @@ import { expect, test } from '@vilox/test';
 test('login form keeps CJK, emoji and combining characters intact', {
   timeoutMs: 90000,
 }, async context => {
+  await context.app.terminate();
   await context.app.launch();
   const nav = context.ui.getByTestId('lab-nav-login');
   await nav.scrollIntoViewIfNeeded({ direction: 'up' });

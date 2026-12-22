@@ -3,6 +3,7 @@ import { expect, test } from '@vilox/test';
 test('dialog confirmation updates the overlay screen', {
   timeoutMs: 60000,
 }, async context => {
+  await context.app.terminate();
   await context.app.launch();
   const nav = context.ui.getByTestId('lab-nav-overlay');
   await nav.scrollIntoViewIfNeeded({ direction: 'up' });
