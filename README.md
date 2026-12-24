@@ -202,7 +202,9 @@ the first argument when copying or renaming the sample.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+MIT Non-Commercial License, free for non-commercial use only. Commercial
+use requires a separate written license from the copyright holder. See
+[LICENSE](LICENSE).
 
 ## 中文说明
 
