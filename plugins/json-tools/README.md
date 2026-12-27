@@ -13,7 +13,7 @@ the network, or workspace state.
 
 The plugin requires Go 1.26 or newer and consumes the Vilox Go plugin SDK
 (`github.com/vilox-io/vilox/sdk/plugin`) through the root module
-`github.com/vilox-io/vilox v0.4.0`. The published catalog package includes the
+`github.com/vilox-io/vilox v0.4.1`. The published catalog package includes the
 matching `vendor/` tree because the Vilox plugin builder runs
 `go build -mod=vendor`.
 
@@ -67,19 +67,17 @@ vilox --workspace WORKSPACE_ID plugin invoke --json '{"pluginId":"json-tools","a
 vilox --workspace WORKSPACE_ID plugin invoke --json '{"pluginId":"json-tools","action":"json.diff","input":{"left":{"a":1},"right":{"a":1,"b":2}}}'
 ```
 
-Installing the local package makes it available only in the selected
-workspace. Other workspaces keep their own plugin selections and enabled
-state.
+Installation selects and enables the plugin in this workspace. The same
+immutable package files can serve several workspaces. Removing the plugin
+from one workspace clears its selection and preserves the others.
 
-To install from the community catalog in Studio, switch to the target
-workspace, open **Extensions → Sources**, and choose **Connect Vilox
-Community**. This adds or reuses the read-only `repository` source for
-`https://github.com/vilox-io/vilox-community.git` (`ref` `main`) in the
-current workspace. Then open **Extensions → Plugins → Plugin marketplace**,
-find **JSON Tools**, and install it into the current workspace.
+Alternatively, [connect the community source](../../README.md#use-this-repository-as-a-catalog-source)
+in Studio, then choose **Plugins → Plugin marketplace** (插件 → 插件市场)
+and install **JSON Tools**. Vilox builds the source locally during installation.
+Removing the source stops synchronization and keeps the installed plugin.
 
-After the plugin is installed and enabled, its row under **Extensions →
-Plugins → Installed** exposes the action menu. Choose **Apply JSON Merge
+After installation, open **Plugins → Installed** (插件 → 已安装).
+Choose **Apply JSON Merge
 Patch** or **Diff JSON Values** to open that action page. The `json` editors
 accept JSON values for the manifest's required fields (`Document` and `Patch`,
 or `Left` and `Right`) and call the same `json.merge` and `json.diff` actions
@@ -88,7 +86,7 @@ and **Compare** labels, and results render as structured JSON. Each action
 page can be pinned to the sidebar, with pin state stored per browser and
 workspace.
 
-`plugin.json` (version `1.2.1`) declares the `merge-patch` and `diff` commands,
+`plugin.json` (version `1.2.2`) declares the `merge-patch` and `diff` commands,
 maps `json.merge` to `merge-patch` and `json.diff` to `diff`, and defines
 `placements: ["page"]`, the field controls, and the submit labels. `main.go`
 registers the matching `merge-patch` and `diff` handlers. These action `ui`

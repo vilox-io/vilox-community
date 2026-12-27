@@ -10,6 +10,7 @@ test('dialog confirmation updates the overlay screen', {
   await nav.click();
 
   await context.ui.getByTestId('lab-overlay-open-dialog').click();
+  await expect(context.ui.getByText('确认删除？'), 'prompt').toBeVisible();
   await context.ui.getByTestId('lab-dialog-confirm').click();
 
   await expect(context.ui.getByTestId('lab-overlay-dialog-result'), 'dialog')
