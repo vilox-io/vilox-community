@@ -64,7 +64,7 @@
   ],
   "artifacts": {
     "darwin-arm64": {
-      "sha256": "cc7762da09c041297713447a472ab40efc0de5b88f45062687a96b39db168a5f"
+      "sha256": "aa5096153bf950fe0be30cec41b6d83ee93750ed3288e9b67cc4d6775c4b0c26"
     }
   },
   "command": "vilox-opencv",
@@ -85,5 +85,5 @@
   "kind": "cli",
   "name": "OpenCV template matching",
   "schemaVersion": 2,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
