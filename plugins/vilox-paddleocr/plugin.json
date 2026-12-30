@@ -61,7 +61,7 @@
   ],
   "artifacts": {
     "darwin-arm64": {
-      "sha256": "fed10c11457ced90dfaa539c3501e21c1a855ef93c2516d8146f2ef843d7e35f"
+      "sha256": "e41e40429e0b40f59b6a8cc7325e29a6cdb3b7628ba91b85b6a23d1b3ad999c8"
     }
   },
   "command": "vilox-paddleocr",
@@ -82,5 +82,5 @@
   "kind": "cli",
   "name": "PaddleOCR text detection and recognition",
   "schemaVersion": 2,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
