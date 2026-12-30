@@ -1,0 +1,86 @@
+{
+  "actions": [
+    {
+      "command": "infer",
+      "effect": "read",
+      "id": "vision.ocr",
+      "input": {
+        "additionalProperties": false,
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "matchRange": {
+            "type": "boolean"
+          },
+          "observationId": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "region": {
+            "type": "object"
+          },
+          "screenshot": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "screenshot"
+        ],
+        "type": "object"
+      },
+      "name": "PaddleOCR text detection and recognition",
+      "output": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "provides": {
+        "id": "vision.ocr",
+        "matchRange": true,
+        "modelDigest": "07a9546ffb9c77f95e46e58f482c1310cf41fa679ebcebdc88781f523efaa832",
+        "version": 1
+      }
+    }
+  ],
+  "artifacts": {
+    "darwin-arm64": {
+      "sha256": "fed10c11457ced90dfaa539c3501e21c1a855ef93c2516d8146f2ef843d7e35f"
+    }
+  },
+  "command": "vilox-paddleocr",
+  "commands": [
+    {
+      "description": "Validate local dependencies",
+      "name": "check"
+    },
+    {
+      "description": "PaddleOCR text detection and recognition",
+      "name": "infer",
+      "stdio": true
+    }
+  ],
+  "description": "PaddleOCR text detection and recognition on local screenshots.",
+  "entrypoint": "launch",
+  "id": "vilox-paddleocr",
+  "kind": "cli",
+  "name": "PaddleOCR text detection and recognition",
+  "schemaVersion": 2,
+  "version": "0.1.0"
+}

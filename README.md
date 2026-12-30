@@ -12,6 +12,7 @@ source; no compiled binaries or published artifacts are committed.
 
 | Entry | Kind | What it demonstrates |
 | --- | --- | --- |
+| `plugins/vilox-paddleocr` | plugin | Darwin arm64 CPU text recognition with model-backed word boxes for vision.ocr v1. |
 | `plugins/vilox-opencv` | plugin | Offline Darwin arm64 host archive for the vision.template v1 provider. |
 | `plugins/json-tools` | plugin | A real Go CLI plugin with two actions, JSON Schemas on both sides, and an offline vendored build. |
 | `cases/lab-login-unicode` | case | Text input and exact readback with CJK, emoji, and combining characters. |
@@ -105,7 +106,13 @@ See `plugins/json-tools/README.md` for a runnable action example.
 
 ### Host-specific providers
 
-The 0.7 catalog can pin a host ZIP by SHA-256 in `artifacts`. The current OpenCV entry is an offline development build. Stage the matching ZIP at `plugins/.artifacts/<sha256>.zip` under the isolated Engine state directory before using catalog install. Direct local ZIP installation works without seeding the cache. Select the installed provider in the workspace plugin detail.
+The 0.7 catalog pins each host ZIP by SHA-256 in `artifacts`. The current
+OpenCV and PaddleOCR entries are local development builds. For direct
+installation use the OpenCV ZIP or the PaddleOCR `-offline.zip` in Studio's
+local installer, then select the capability in the workspace plugin detail.
+For a disconnected catalog, pre-stage the host ZIP and any runtime and model
+ZIPs by their individual SHA-256 under `plugins/.artifacts/<sha256>.zip`
+in the Engine state directory.
 
 For distribution, generate this manifest from the independently built plugin with `sdk/plugin/python/package.py --url` and the verified HTTPS archive location. Publish only the manifest in this catalog. A replacement archive requires a new immutable version. Model-bearing providers also pin the model digest and declare word-box support only after testing it.
 
