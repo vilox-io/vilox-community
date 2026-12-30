@@ -140,7 +140,9 @@ See `plugins/json-tools/README.md` for a runnable action example.
 ### Host-specific providers
 
 The 0.7 catalog pins each host ZIP by SHA-256 in `artifacts`. The current
-OpenCV and PaddleOCR entries are local development builds. For direct
+[OpenCV](https://github.com/vilox-io/vilox-plugin-opencv) and
+[PaddleOCR](https://github.com/vilox-io/vilox-plugin-paddleocr) entries pin
+local development builds. The linked repositories contain source and build instructions. For direct
 installation use the OpenCV ZIP or the PaddleOCR `-offline.zip` in Studio's
 local installer, then select the capability in the workspace plugin detail.
 For a disconnected catalog, pre-stage the host ZIP and any runtime and model
