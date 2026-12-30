@@ -46,39 +46,72 @@ the manifest.
 
 ## Use this repository as a catalog source
 
-Add the repository once with `kind: repository`:
+Select the target workspace. To see the three cases, register the logical app
+`lab` under **Settings → Workspace & apps** (设置 → 工作区与应用). Use
+`dev.vilox.lab` for each Lab platform target. With only the package name,
+this source lists the plugin and resource but hides the cases.
+
+In Studio, open **Plugins** (插件) in the sidebar, then **Sources → Connect
+Vilox Community** (来源 → 接入 Vilox 社区). This adds or refreshes one read-only
+`vilox-community` source. Browsing and installing need no default publishing
+target. Connecting preserves any existing target. Install entries separately
+in the selected workspace.
+
+- Preview and install a case with its dependencies in **Cases → Discover**
+  (用例 → 发现) or the **Case packages** (用例包) tab on the Extensions page.
+- Install **JSON Tools** in **Plugins → Plugin marketplace** (插件 → 插件市场).
+  Vilox builds it from source and enables it in this workspace.
+- Inspect or mount `sample-users` independently in **Resources** (资源).
+
+### CLI
+
+Find `WORKSPACE_ID` with `vilox workspace list`. Check existing sources first.
+Reuse a matching source. If the ID points elsewhere, resolve the conflict
+before using `source add`, which can replace an existing configuration.
 
 ```sh
-vilox catalog source add \
+vilox --workspace WORKSPACE_ID catalog sources
+```
+
+For a new source, preview with `catalog source preview` using the same flags
+as the add command below. Expect one plugin, three case packages and one
+resource. For a local Git repository, pass its absolute path and a committed ref.
+
+```sh
+vilox --workspace WORKSPACE_ID catalog source add \
   --source-id vilox-community \
   --kind repository \
   --repository https://github.com/vilox-io/vilox-community.git \
   --ref main \
   --name "Vilox Community"
+vilox --workspace WORKSPACE_ID catalog sources
+vilox --workspace WORKSPACE_ID catalog list --source-id vilox-community
 ```
 
-For a local checkout, use its absolute path as `--repository`. Then browse with
-`vilox catalog list --source-id vilox-community`, optionally filtering with
-`--kind plugin`, `--kind case`, or `--kind resource`. `vilox catalog sources`
-reports scanner problems per entry.
+In `catalog sources`, `error` indicates an unavailable source. Each item in
+`problems` identifies a faulty entry by path. Other valid entries remain
+available. Filter `catalog list` with `--kind plugin`, `--kind case` or
+`--kind resource`.
 
-Before the case market can browse or install this repository, bind the
-workspace to the same repository source:
+Replace `REVISION` with the **entry** revision of `lab-dataset-login` from
+`catalog list`.
 
 ```sh
-vilox catalog case-source set --source-id vilox-community
+vilox --workspace WORKSPACE_ID catalog plan \
+  --items '[{"entry":{"sourceId":"vilox-community","kind":"case","entryId":"lab-dataset-login","revision":"REVISION"},"action":"install"}]' \
+  --bindings '[]'
 ```
 
-Use the Install action in Studio's plugin/resource market, or pass the exact
-catalog revision to `catalog.plan` and `catalog.apply`. A plugin can also be
-installed directly from a checkout with `vilox plugin install --source
-/absolute/path/to/plugins/json-tools`; the installed plugin must then be
-selected in the workspace before a case can call it.
+Review the expanded items, revisions, bindings and conflicts. Save the entire
+returned plan as the value of the `plan` field in `apply.json`, then run
+`vilox --workspace WORKSPACE_ID catalog apply --json @apply.json`.
+For a local plugin build, install the `package` directory returned by
+[`vilox plugin build`](plugins/json-tools/README.md#install-in-vilox).
 
-The `lab-dataset-login` case declares its `sample-users` resource dependency
-relative to this repository. The Engine resolves that dependency from the same
-selected source snapshot and records the exact revision when planning and
-applying the installation.
+Removing the source stops synchronization and keeps installed entries.
+Remove dependent cases before unmounting a shared resource. Removing a case
+leaves its resource mounted. Removing a plugin clears the current workspace's
+selection. Other workspaces retain their selections.
 
 ## Manifest contracts
 
@@ -96,11 +129,11 @@ Required top-level fields: `schemaVersion` (`2`), `id`, `name`, `version`,
 | `commands` | Declared command names. Every action, decoder, migration, and context command must reference one. |
 | `actions` | Machine-readable actions: `id` (dotted), `name`, `effect` (`read`/`write`/`execute`/`admin`), `command`, `input` and `output` JSON Schemas. |
 
-Unknown fields are rejected. A plugin whose package contains `go.mod` is built
-at install time with the local Go toolchain; the package must contain
-`vendor/modules.txt` and a `vendor/` tree when it has dependencies. Go
-stdlib-only plugins still need a `vendor/modules.txt` for the Vilox plugin
-builder. Do not commit the compiled binary.
+Unknown fields are rejected. For catalog entries with `go.mod`, Vilox builds
+the plugin at install time with the local Go toolchain. Include
+`vendor/modules.txt` and a `vendor/` tree when it has module requirements.
+Run `go mod vendor` after changing the SDK version. Keep the generated SDK
+types and license files in the vendor tree. Do not commit the compiled binary.
 
 See `plugins/json-tools/README.md` for a runnable action example.
 
@@ -127,15 +160,14 @@ and `files`.
 | `app` | `{id, name?, platforms}` where platforms are a non-empty subset of `android`, `ios`, `harmony`. |
 | `entries` | One or more `.vilox.ts` paths. Each must also appear in `files` as kind `case`. |
 | `files` | `{path, target, kind}` entries. `kind` is `case`, `helper`, `data`, `baseline`, or `mock`. Targets must stay inside `cases/<id>/`. |
-| `dependencies` | Same-repository requirements. Resource dependencies use `{kind: "resource", id, as, policy}`, where `id` names an entry in this repository, `as` is the `ctx.data.*` input name, and `policy` is `fixed`, `track-branch`, or `follow-build`. |
+| `dependencies` | Resource dependencies use `{kind: "resource", id, policy, as?}`. The input name defaults to `id`. The policy is `fixed`, `track-branch`, or `follow-build`. |
 
 Same-repository dependencies are resolved against the selected snapshot of the
 case's own source. The Engine records the source identity and exact revision in
 the plan and run binding, so authors do not hand-copy revisions into
-`case.json`. Resource dependencies are exposed to the case as `ctx.data.*`;
-the binding input name is `as` and must match the first argument, for example
-`context.data.json('sample-users', 'content.json')` pairs with
-`as: "sample-users"`.
+`case.json`. Omit `as` to read by resource ID, for example
+`context.data.json('sample-users', 'content.json')`. When supplying an explicit
+alias, use an identifier such as `sampleUsers` and read the same name.
 
 ### `asset.json`
 
@@ -153,9 +185,8 @@ Exactly one of these content forms is required:
 
 Inline content materializes as `content.json` (objects and arrays) or
 `content.txt` (strings). A `dataset` resource is read by cases through
-`ctx.data.bytes/text/csv/json`; the case's `as` value selects the input name
-and its `policy: "fixed"` binding locks the content used for the run. The
-directory name must equal the asset `id`.
+`ctx.data.bytes/text/csv/json`. A `policy: "fixed"` binding locks the content
+used for the run. The directory name must equal the asset `id`.
 
 ## Versioning
 
@@ -166,7 +197,7 @@ directory name must equal the asset `id`.
 - Published revisions are immutable. Do not rewrite history or silently change
   content under the same version.
 - Same-repository dependencies resolve from the selected source snapshot.
-  Authors declare `kind`, `id`, `as`, and `policy`; the Engine records and
+  For resources, declare `kind`, `id`, `policy` and optionally `as`. The Engine
   locks the exact revisions when planning and applying the installation.
 
 ## Contributing
@@ -180,9 +211,9 @@ directory name must equal the asset `id`.
    - a Go plugin builds with `go build -mod=vendor ./...`;
    - case manifests load with the Vilox catalog scanner and the TypeScript
      author API type-checks;
-   - `vilox catalog sources` shows no problems for the source;
-   - no binary, secret, internal URL, customer data, or generated file is
-     included.
+   - `vilox --workspace WORKSPACE_ID catalog sources` shows no problems for the source;
+   - exclude binaries, secrets, internal URLs, customer data and generated
+     files outside required vendored dependencies.
 4. Open a pull request against `main` with the entry ID, the behavior it adds,
    and the exact commands you ran. State what was verified and what was not.
 
@@ -193,8 +224,14 @@ describe one obligation each.
 ## Running the sample cases
 
 Install Vilox Lab from its [independent release](https://github.com/vilox-io/vilox-lab/releases).
-Register it with logical ID `lab` and platform package IDs `dev.vilox.lab`. The login and overlay samples do not need the Lab backend;
-they exercise local UI state.
+All three samples use local UI state and run without the Lab backend.
+After installation, open **Cases → My cases** (用例 → 我的用例).
+
+- `lab-login-unicode` fills the nickname with `小明 👩‍💻 cafe\u0301`, where
+  the last two code points are `e` and U+0301. It checks the echo,
+  `Length: 14` (UTF-16 code units) and the exact input value.
+- `lab-overlay-dialog` opens the dialog, checks for **确认删除？**, taps
+  **确定** and expects `Dialog: confirmed`.
 
 The dataset sample declares its same-repository resource dependency in
 `cases/lab-dataset-login/case.json`:
@@ -203,16 +240,14 @@ The dataset sample declares its same-repository resource dependency in
 {
   "kind": "resource",
   "id": "sample-users",
-  "as": "sample-users",
   "policy": "fixed"
 }
 ```
 
-Installing the case through the `vilox-community` source plans and mounts
-`sample-users` automatically with the input name `sample-users`. The case reads
+The install plan binds `sample-users` from the same source snapshot under its
+ID, or reuses a compatible existing binding. The case reads
 it through `context.data.json('sample-users', 'content.json')`, where
-`content.json` is materialized from the inline asset. Keep `as` aligned with
-the first argument when copying or renaming the sample.
+`content.json` is materialized from the inline asset.
 
 ## License
 
@@ -222,14 +257,21 @@ use requires a separate written license from the copyright holder. See
 
 ## 中文说明
 
-本仓是 Vilox 的社区生态仓，用一个 `kind: repository` 目录源同时提供三类条目：
+在目标工作区的「设置 → 工作区与应用」登记逻辑应用 `lab`，各端包名为
+`dev.vilox.lab`。仅填写包名时，列表只显示插件和资源。点击侧栏「插件」，
+在「来源」中选择「接入 Vilox 社区」。重复接入会复用并刷新同一个只读源。
+浏览和安装无需设置默认发布目标，接入会保留已有目标。
 
-- `plugins/<id>/`：`plugin.json` 加源码；插件在安装时本机编译，不提交二进制。
-- `cases/<id>/`：`case.json` 加 `.vilox.ts` 用例；同仓依赖用
-  `kind`/`id`/`as`/`policy` 声明，由 Engine 从选定快照解析并锁定 revision。
-- `assets/<id>/`：`asset.json`；inline `dataset` 固定策略，用例通过
-  `ctx.data` 按 `as` 输入名读取。
+- 「插件 → 插件市场」安装 JSON Tools 时从源码离线编译，安装成功后在当前
+  工作区启用。本地安装请使用 `vilox plugin build` 输出的 `package` 路径。
+- 「用例 → 发现」可预览三个用例包及其依赖。安装 `lab-dataset-login` 会
+  按固定修订挂载同源的 `sample-users` 或复用已有兼容绑定。
+- 「资源」可查看或单独挂载数据集。`ctx.data.json('sample-users', 'content.json')`
+  默认按资源 ID 读取。另取别名时，`as` 和读取参数都用 `sampleUsers`。
 
-目录名必须与 manifest 里的 `id` 一致。新增条目时一次 PR 只放一个条目，先跑
-JSON 校验、插件编译和目录源扫描，再提交。示例用例针对开源 Vilox Lab
-（逻辑标识 `lab`，平台包名 `dev.vilox.lab`），复制后把 `app.id` 和定位器换成自己的 App 即可。
+删除来源会停止同步并保留已安装条目。移除依赖数据集的用例后，可在「资源」
+单独解除挂载。移除插件只清除当前工作区的选用记录。
+
+目录名必须与清单里的 `id` 一致。新增条目时一次 PR 只放一个条目，先跑
+JSON 校验、插件编译和目录源扫描，再提交。移植到自己的 App 时，请替换
+`app.id` 和定位器。

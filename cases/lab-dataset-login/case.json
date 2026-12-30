@@ -17,7 +17,6 @@
     {
       "kind": "resource",
       "id": "sample-users",
-      "as": "sample-users",
       "policy": "fixed"
     }
   ],
