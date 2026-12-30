@@ -12,6 +12,7 @@ source; no compiled binaries or published artifacts are committed.
 
 | Entry | Kind | What it demonstrates |
 | --- | --- | --- |
+| `plugins/vilox-opencv` | plugin | Offline Darwin arm64 host archive for the vision.template v1 provider. |
 | `plugins/json-tools` | plugin | A real Go CLI plugin with two actions, JSON Schemas on both sides, and an offline vendored build. |
 | `cases/lab-login-unicode` | case | Text input and exact readback with CJK, emoji, and combining characters. |
 | `cases/lab-overlay-dialog` | case | Semantic locators and a dialog interaction on the Vilox Lab fixture. |
@@ -101,6 +102,12 @@ stdlib-only plugins still need a `vendor/modules.txt` for the Vilox plugin
 builder. Do not commit the compiled binary.
 
 See `plugins/json-tools/README.md` for a runnable action example.
+
+### Host-specific providers
+
+The 0.7 catalog can pin a host ZIP by SHA-256 in `artifacts`. The current OpenCV entry is an offline development build. Stage the matching ZIP at `plugins/.artifacts/<sha256>.zip` under the isolated Engine state directory before using catalog install. Direct local ZIP installation works without seeding the cache. Select the installed provider in the workspace plugin detail.
+
+For distribution, generate this manifest from the independently built plugin with `sdk/plugin/python/package.py --url` and the verified HTTPS archive location. Publish only the manifest in this catalog. A replacement archive requires a new immutable version. Model-bearing providers also pin the model digest and declare word-box support only after testing it.
 
 ### `case.json`
 
